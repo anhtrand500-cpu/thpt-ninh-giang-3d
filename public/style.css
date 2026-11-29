@@ -576,3 +576,166 @@ body.touch.playing #mobileBar #mbCaro { background: rgba(198, 40, 40, 0.94); col
 .tp-voice { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tp-voice button { border: 1.5px solid #1f4fa0; background: #fff; color: #1f4fa0; border-radius: 8px; padding: 5px 10px; font-weight: 700; cursor: pointer; font-size: 13px; }
 #tpCallState { font-size: 12px; color: #2e7d32; }
+
+/* ---- Game chăm Miu ---- */
+.cat-game-launch { background: linear-gradient(135deg, #fff4fb, #f1e7ff) !important; color: #6a3b9b !important; }
+#catGame { position: fixed; inset: 0; z-index: 76; display: grid; place-items: center; padding: 18px; background: rgba(37, 24, 61, 0.62); backdrop-filter: blur(5px); }
+.cat-game-card { width: min(1050px, 96vw); max-height: 94vh; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255,255,255,.85); border-radius: 24px; background: #fffafd; color: #33234b; box-shadow: 0 24px 80px rgba(27, 16, 54, .4); }
+.cat-game-header { min-height: 76px; display: flex; align-items: center; gap: 18px; padding: 14px 22px; background: linear-gradient(110deg, #f9eaff, #e8e4ff); border-bottom: 1px solid #e8dcf3; }
+.cat-game-header small { color: #8d5db0; font-size: 10px; font-weight: 900; letter-spacing: .12em; }
+.cat-game-header h2 { margin: 3px 0 0; color: #4b2b71; font-size: 25px; }
+.cat-game-wallet-summary { display: flex; gap: 9px; margin-left: auto; }
+.cat-game-wallet-summary span { padding: 8px 13px; border: 1px solid #e8d8f6; border-radius: 999px; background: rgba(255,255,255,.86); color: #633d8f; font-size: 15px; }
+.cat-game-wallet-summary b { font-variant-numeric: tabular-nums; }
+.cat-game-close { width: 38px; height: 38px; border: 0; border-radius: 50%; background: #fff; color: #78549b; font-size: 27px; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px #d8c8e7; }
+.cat-game-profile { display: grid; grid-template-columns: 58px minmax(100px, 1fr) 170px 150px 150px; align-items: center; gap: 14px; padding: 14px 22px; background: #fff; border-bottom: 1px solid #eee5f2; }
+.cat-game-avatar { position: relative; display: grid; place-items: center; width: 54px; height: 54px; overflow: hidden; border-radius: 18px; background: linear-gradient(145deg, #ffe9d9, #f7d8f1); }
+.cat-svg-avatar { display: block; width: 100%; height: 100%; }
+#catName { display: block; width: 100%; min-width: 0; margin: 0 0 4px; border: 0; border-bottom: 1px solid transparent; padding: 0; outline: none; background: transparent; color: #432864; font: inherit; font-size: 19px; font-weight: 700; }
+#catName:focus { border-bottom-color: #b995d3; }
+.cat-game-identity p { margin: 0; color: #867692; font-size: 12px; }
+.cat-game-level { display: grid; gap: 4px; color: #67418d; font-size: 13px; }
+.cat-game-level span { color: #897a92; font-size: 11px; }
+.cat-game-progress, .cat-game-meter { height: 9px; overflow: hidden; border-radius: 20px; background: #e9e1ed; }
+.cat-game-progress i, .cat-game-meter i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9664dc, #c36bc5); transition: width .25s ease; }
+.cat-game-stat { display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; align-items: center; color: #665577; font-size: 12px; }
+.cat-game-stat b { color: #4e3567; }
+.cat-game-meter { grid-column: 1 / -1; height: 8px; }
+.cat-game-meter i { background: linear-gradient(90deg, #71c95e, #2fa44c); }
+.cat-game-meter.happy i { background: linear-gradient(90deg, #ff91bf, #e34d91); }
+.cat-game-content { min-height: 0; flex: 1; overflow: auto; padding: 18px 22px; }
+.cat-game-content h3 { color: #543372; }
+.cat-care-layout { display: grid; grid-template-columns: minmax(250px, .85fr) minmax(0, 1.4fr); gap: 20px; min-height: 320px; }
+.cat-scene { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 310px; overflow: hidden; border: 1px solid #f1ddeb; border-radius: 20px; background: radial-gradient(ellipse at 50% 80%, #f5d6ec 0, #fff0e8 40%, #fcf4ff 100%); }
+.cat-scene::before { position: absolute; inset: auto -10% -38px; height: 112px; border-radius: 50%; background: #ecd7fa; content: ""; }
+.cat-room-decor { position: absolute; z-index: 1; top: 16px; right: 18px; display: flex; gap: 7px; font-size: 25px; }
+.cat-big-pet { z-index: 1; display: grid; place-items: center; width: min(250px, 82%); aspect-ratio: .94; filter: drop-shadow(0 10px 6px rgba(117, 74, 132, .18)); animation: cat-bob 2.8s ease-in-out infinite; }
+.cat-svg-stage { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes cat-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.cat-scene > p { z-index: 1; margin: 5px 12px 8px; color: #66497d; font-size: 14px; font-weight: 700; text-align: center; }
+.cat-worn { z-index: 1; min-height: 18px; color: #8b70a1; font-size: 11px; text-align: center; }
+.cat-care-options { align-self: center; }
+.cat-care-options h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 5px 0 10px; font-size: 15px; }
+.cat-care-options h3 small { color: #9a8aa3; font-size: 10px; font-weight: 500; text-align: right; }
+.cat-item-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 17px; }
+.cat-food-card, .cat-action-card { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border: 1px solid #eddfef; border-radius: 14px; background: #fff; color: #4f3a5e; cursor: pointer; }
+.cat-food-card:hover, .cat-action-card:not(:disabled):hover { border-color: #b995d3; background: #fff8ff; transform: translateY(-1px); }
+.cat-food-card > span, .cat-action-card > span { font-size: 25px; line-height: 1.1; }
+.cat-food-card b, .cat-action-card b { font-size: 11px; text-align: center; }
+.cat-food-card small, .cat-action-card small { color: #887b91; font-size: 9px; line-height: 1.25; text-align: center; }
+.cat-action-card:disabled { opacity: .53; cursor: not-allowed; }
+.cat-empty, .cat-muted { color: #847790; font-size: 13px; line-height: 1.5; }
+.cat-game-feedback { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; background: #f3eaff; color: #673e89; font-size: 13px; }
+.cat-study { max-width: 760px; margin: 0 auto; }
+.cat-study > h3 { margin: 0 0 5px; font-size: 19px; }
+.cat-study > .cat-muted { margin: 0 0 15px; }
+.cat-study-card { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 9px 0; padding: 13px; border: 1px solid #eee2f2; border-radius: 15px; background: #fff; }
+.cat-study-card > span { font-size: 28px; text-align: center; }
+.cat-study-card h3 { margin: 0 0 3px; font-size: 14px; }
+.cat-study-card p { margin: 0 0 4px; color: #83768c; font-size: 11px; }
+.cat-study-card small { color: #8052a2; font-size: 11px; font-weight: 700; }
+.cat-study-card > button, .cat-primary-action, .cat-wallet-actions button { min-height: 38px; border: 0; border-radius: 10px; padding: 8px 13px; background: linear-gradient(135deg, #9060d0, #7150bc); color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.cat-study-card > button:disabled { background: #d3cbd8; cursor: default; }
+.cat-quiz { max-width: 630px; margin: 0 auto; padding: 15px 20px; border: 1px solid #eadcf0; border-radius: 18px; background: #fff; }
+.cat-quiz-top { display: flex; justify-content: space-between; color: #8054a2; font-size: 12px; }
+.cat-quiz-progress { height: 7px; margin: 10px 0 20px; overflow: hidden; border-radius: 20px; background: #eee7f1; }
+.cat-quiz-progress i { display: block; height: 100%; border-radius: inherit; background: #a574d1; }
+.cat-quiz h3 { margin: 0 0 16px; color: #402858; font-size: 19px; text-align: center; }
+.cat-audio-button { display: block; margin: -4px auto 13px; border: 1px solid #d6c3e9; border-radius: 999px; padding: 8px 15px; background: #f8f2ff; color: #684493; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.cat-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.cat-choice { min-height: 48px; border: 1px solid #e6d9ee; border-radius: 12px; background: #fff; color: #51396a; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.cat-choice:hover { border-color: #a77bc6; background: #faf4ff; }
+.cat-choice-flash { display: flex; min-height: 126px; flex-direction: column; align-items: center; justify-content: flex-start; gap: 7px; padding: 10px 8px; }
+.cat-choice-illustration { display: block; width: 62px; height: 62px; flex: 0 0 auto; }
+.cat-choice-flash span { line-height: 1.4; }
+.cat-quiz-feedback { min-height: 18px; margin: 10px 0; color: #c25168; font-size: 12px; text-align: center; }
+.cat-text-action { display: block; margin: 6px auto 0; border: 0; background: transparent; color: #8c7899; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.cat-activity-result { padding: 38px 12px; text-align: center; }
+.cat-activity-result > div { font-size: 55px; }
+.cat-activity-result p { color: #765991; }
+.cat-shop-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cat-shop-layout { display: grid; grid-template-columns: minmax(230px, .75fr) minmax(0, 1.55fr); align-items: start; gap: 16px; }
+.cat-shop-layout .cat-scene { position: sticky; top: 0; min-height: 330px; }
+.cat-shop { min-width: 0; }
+.cat-shop-heading h3 { margin: 0 0 4px; }
+.cat-shop-heading p { margin: 0; }
+.cat-shop-heading > b { color: #836c92; font-size: 11px; }
+.cat-shop-filters { display: flex; gap: 8px; margin: 14px 0 12px; }
+.cat-shop-filters button { border: 1px solid #e9dcef; border-radius: 999px; padding: 8px 13px; background: #fff; color: #685276; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.cat-shop-filters button.selected { border-color: #a979cf; background: #f1e6ff; color: #65408a; }
+.cat-shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.cat-shop-item { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 5px; padding: 12px 8px; border: 1px solid #eee1f2; border-radius: 15px; background: #fff; text-align: center; }
+.cat-shop-item > span { font-size: 32px; }
+.cat-shop-item > b { color: #4b365f; font-size: 12px; }
+.cat-shop-item > small { min-height: 25px; color: #8d7f96; font-size: 10px; }
+.cat-shop-item > div { display: flex; width: 100%; flex-direction: column; gap: 5px; }
+.cat-shop-item button { min-height: 30px; border: 0; border-radius: 8px; padding: 5px; background: #8456b8; color: #fff; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; }
+.cat-shop-item button.cat-sell { border: 1px solid #e7d9ec; background: #fff; color: #775a8b; }
+.cat-shop-item button:disabled { opacity: .48; cursor: not-allowed; }
+.cat-shop-footnote { margin: 12px 0 0; color: #94879b; font-size: 10px; }
+.cat-wallet { max-width: 620px; margin: 10px auto; padding: 19px; border: 1px solid #ebdff0; border-radius: 18px; background: #fff; }
+.cat-wallet-intro { display: flex; align-items: center; gap: 12px; }
+.cat-wallet-intro > span { font-size: 35px; }
+.cat-wallet-intro h3 { margin: 0 0 4px; }
+.cat-wallet-intro p { margin: 0; color: #82738c; font-size: 12px; }
+.cat-wallet-balances { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 17px 0; }
+.cat-wallet-balances > div { display: grid; gap: 7px; padding: 13px; border-radius: 13px; background: #f7f0ff; }
+.cat-wallet-balances small { color: #84738e; font-size: 10px; }
+.cat-wallet-balances b { color: #653e8d; font-size: 19px; }
+.cat-wallet-input { display: grid; gap: 6px; color: #675273; font-size: 12px; font-weight: 700; }
+.cat-wallet-input input { min-height: 42px; border: 1px solid #e3d6e9; border-radius: 10px; padding: 8px 11px; font: inherit; font-size: 15px; }
+.cat-wallet-actions { display: flex; gap: 9px; margin: 12px 0; }
+.cat-wallet-message { min-height: 34px; margin: 8px 0 0; color: #8a7893; font-size: 11px; line-height: 1.45; }
+.cat-game-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 11px 22px; border-top: 1px solid #eee4f1; background: #fff; }
+.cat-game-tabs button { min-height: 43px; border: 1px solid transparent; border-radius: 12px; background: #faf7fc; color: #755e84; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.cat-game-tabs button[aria-selected="true"] { border-color: #d8c1eb; background: #f1e8fb; color: #59377a; }
+.cat-game-note { margin: 0; padding: 0 16px 10px; background: #fff; color: #a095a6; font-size: 9px; text-align: center; }
+@media (max-width: 700px) {
+  #catGame { padding: 7px; }
+  .cat-game-card { max-height: 97vh; border-radius: 17px; }
+  .cat-game-header { min-height: 62px; gap: 8px; padding: 10px 12px; }
+  .cat-game-header h2 { font-size: 19px; }
+  .cat-game-header small { font-size: 8px; }
+  .cat-game-wallet-summary { gap: 4px; }
+  .cat-game-wallet-summary span { padding: 7px 8px; font-size: 12px; }
+  .cat-game-close { width: 32px; height: 32px; }
+  .cat-game-profile { grid-template-columns: 42px 1fr 1fr; gap: 8px; padding: 10px 12px; }
+  .cat-game-avatar { width: 40px; height: 40px; border-radius: 13px; }
+  #catName { font-size: 16px; }
+  .cat-game-identity p { font-size: 10px; }
+  .cat-game-level { grid-column: 1 / 3; grid-row: 2; grid-template-columns: auto 1fr; align-items: center; }
+  .cat-game-level span { text-align: right; }
+  .cat-game-progress { grid-column: 1 / -1; grid-row: 2; align-self: end; margin-bottom: -4px; }
+  .cat-game-stat { font-size: 10px; }
+  .cat-game-content { padding: 12px; }
+  .cat-care-layout { grid-template-columns: 1fr; gap: 10px; }
+  .cat-scene { min-height: 190px; }
+  .cat-big-pet { width: min(180px, 65%); }
+  .cat-care-options h3 { margin: 6px 0; font-size: 13px; }
+  .cat-item-grid { gap: 6px; margin-bottom: 11px; }
+  .cat-food-card, .cat-action-card { padding: 8px 4px; }
+  .cat-study-card { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; padding: 10px; }
+  .cat-study-card > button { grid-column: 2; justify-self: start; }
+  .cat-study-card h3 { font-size: 12px; }
+  .cat-study-card p, .cat-study-card small { font-size: 10px; }
+  .cat-quiz { padding: 12px; }
+  .cat-quiz h3 { font-size: 16px; }
+  .cat-choices { grid-template-columns: 1fr; gap: 6px; }
+  .cat-choice { min-height: 38px; }
+  .cat-choice-flash { min-height: 76px; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 8px 10px; text-align: left; }
+  .cat-choice-illustration { width: 52px; height: 52px; }
+  .cat-shop-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .cat-shop-layout { grid-template-columns: 1fr; gap: 10px; }
+  .cat-shop-layout .cat-scene { position: relative; min-height: 180px; }
+  .cat-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-shop-filters { gap: 5px; }
+  .cat-shop-filters button { padding: 7px 9px; font-size: 10px; }
+  .cat-wallet { padding: 13px; }
+  .cat-wallet-balances b { font-size: 16px; }
+  .cat-game-tabs { gap: 4px; padding: 8px; }
+  .cat-game-tabs button { min-height: 40px; padding: 5px 3px; font-size: 10px; }
+}
+@media (max-width: 640px) {
+  body.touch.playing #hud #catGameBtn { font-size: 0; }
+  body.touch.playing #hud #catGameBtn::before { content: "🐱 Miu"; font-size: 12px; }
+}

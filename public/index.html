@@ -23,6 +23,7 @@
       <time id="gameClock">--:--</time>
     </div>
     <button id="overviewBtn" type="button" class="pill" aria-pressed="false" title="Xem toàn bộ khuôn viên (phím V)">🛩 Toàn cảnh</button>
+    <button id="catGameBtn" type="button" class="pill cat-game-launch" title="Mở Game chăm Miu">🐱 Game chăm Miu</button>
     <div class="music-control" aria-label="Nhạc nền">
       <button id="musicButton" class="music-button" type="button" title="Phát hoặc tạm dừng nhạc nền" aria-label="Phát hoặc tạm dừng nhạc nền">♫</button>
       <input id="musicVolume" type="range" min="0" max="100" value="60" aria-label="Âm lượng nhạc nền">
@@ -269,6 +270,34 @@
     </div>
   </div>
 
+  <div id="catGame" hidden role="dialog" aria-modal="true" aria-labelledby="catGameTitle">
+    <section class="cat-game-card">
+      <header class="cat-game-header">
+        <div>
+          <small>GÓC HỌC TẬP CỦA BÉ MIU</small>
+          <h2 id="catGameTitle">Game chăm Miu</h2>
+        </div>
+        <div class="cat-game-wallet-summary"><span>⭐ <b id="catStars">0</b></span><span>🪙 <b id="catCoins">150</b></span></div>
+        <button id="catGameClose" class="cat-game-close" type="button" aria-label="Đóng Game chăm Miu">×</button>
+      </header>
+      <div class="cat-game-profile">
+        <div class="cat-game-avatar" aria-hidden="true"></div>
+        <div class="cat-game-identity"><input id="catName" type="text" maxlength="24" value="Miu" aria-label="Tên mèo"><p id="catAge">Mèo Anh lông ngắn · Mèo con · Ngày 1</p></div>
+        <div class="cat-game-level"><b id="catLevel">Cấp 1</b><span id="catExp">0 / 100 EXP</span><div class="cat-game-progress"><i id="catExpBar"></i></div></div>
+        <div class="cat-game-stat"><span>🍚 Độ no</span><b id="catFullnessText">72%</b><div class="cat-game-meter"><i id="catFullnessBar"></i></div></div>
+        <div class="cat-game-stat"><span>💗 Hạnh phúc</span><b id="catHappinessText">75%</b><div class="cat-game-meter happy"><i id="catHappinessBar"></i></div></div>
+      </div>
+      <main id="catGameContent" class="cat-game-content"></main>
+      <nav class="cat-game-tabs" aria-label="Game chăm Miu">
+        <button type="button" data-tab="care" aria-selected="true">🐾 Chăm sóc</button>
+        <button type="button" data-tab="study" aria-selected="false">📚 Học tập</button>
+        <button type="button" data-tab="shop" aria-selected="false">🏪 Cửa hàng</button>
+        <button type="button" data-tab="wallet" aria-selected="false">👛 Ví xu</button>
+      </nav>
+      <p class="cat-game-note">Tiến trình chỉ lưu trên thiết bị này. Xu trong game không có giá trị tiền thật.</p>
+    </section>
+  </div>
+
   <div id="lanternWish" hidden role="dialog" aria-modal="true" aria-labelledby="lanternWishTitle">
     <section class="lantern-card">
       <button id="lanternWishClose" class="lantern-x" type="button" aria-label="Đóng">×</button>
@@ -395,6 +424,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=20251113t"></script>
+  <script type="module" src="js/main.js?v=20261130g"></script>
 </body>
 </html>

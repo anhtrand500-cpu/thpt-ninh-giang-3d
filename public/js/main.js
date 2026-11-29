@@ -14,6 +14,7 @@ import { createEnvironment } from './environment.js';
 import { createFireworks } from './fireworks.js';
 import { createHearts } from './hearts.js';
 import { mountYardGames } from './yardGames.js';
+import { mountCatGame } from './catGame.js?v=20261130g';
 import {
   tickSoccer, tickFlagCeremony, openGallery, closeGallery,
 } from './yardPlay.js';
@@ -471,6 +472,7 @@ const overviewRotationSpeed = 2 * Math.PI / 75;
 const followCameraPosition = new THREE.Vector3();
 const blendedCameraTarget = new THREE.Vector3();
 let started = false, dialogOpen = false, menuOpen = false, mapOn = true, chatOpen = false, classOpen = false, qizzOpen = false, mathOpen = false, yardGameOpen = false, lanternWishOpen = false;
+let catGameOpen = false;
 let landscapeRequired = false;
 let galleryOpen = false;
 let mathState = null, mathRenderedKey = '', mathPendingChoice = null, mathCountdownTimer = null, mathJaxPromise = null, mathJaxReady = false;
@@ -493,7 +495,7 @@ function updateOrientationNotice() {
 }
 
 function uiBlocksGame() {
-  return menuOpen || chatOpen || classOpen || qizzOpen || yardGameOpen || dialogOpen || lanternWishOpen || galleryOpen
+  return menuOpen || chatOpen || classOpen || qizzOpen || yardGameOpen || dialogOpen || lanternWishOpen || catGameOpen || galleryOpen
     || caroPanelOpen || !!caroIncoming || !!caroGame
     || landscapeRequired || (!$('intro').hidden && !started);
 }
@@ -532,7 +534,7 @@ addEventListener('keydown', e => {
     e.preventDefault();
     return;
   }
-  if (!started || menuOpen || landscapeRequired || formFocusBlocksKeys()) return;
+  if (!started || menuOpen || catGameOpen || landscapeRequired || formFocusBlocksKeys()) return;
   if (caroIncoming || caroPanelOpen || caroGame) {
     if (e.code === 'Escape') {
       if (caroIncoming) answerCaroInvite(false);
@@ -697,6 +699,12 @@ if (mbChat) mbChat.addEventListener('click', () => openChat());
 const mbClass = $('mbClass');
 if (mbClass) mbClass.addEventListener('click', () => (classOpen ? closeClass() : openClass()));
 if (matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
+mountCatGame({
+  button: $('catGameBtn'),
+  getProfile: () => profile,
+  onOpen() { catGameOpen = true; keys.clear(); },
+  onClose() { catGameOpen = false; releaseGameFocus(); },
+});
 
 // ---------- UI ----------
 let toastTimer;
@@ -2258,7 +2266,7 @@ function climbLadder(dt, ox, oz) {
   const p = player.pos;
   const up = keys.has('KeyW') || keys.has('ArrowUp') || joy.y < -0.3;
   const dn = keys.has('KeyS') || keys.has('ArrowDown') || joy.y > 0.3;
-  const blocked = dialogOpen || menuOpen || chatOpen || classOpen || !started;
+  const blocked = dialogOpen || menuOpen || catGameOpen || chatOpen || classOpen || !started;
   if (!player.ladder && !blocked && performance.now() >= (player.ladderLockUntil || 0)) {
     for (const ld of world.ladders || []) {
       const dHang = Math.hypot(ox - ld.x, oz - ld.z);
@@ -2342,7 +2350,7 @@ function updatePlayer(dt) {
   iz -= joy.y;
   const l = Math.hypot(ix, iz);
   if (l > 1) { ix /= l; iz /= l; }
-  if (dialogOpen || menuOpen || chatOpen || classOpen || qizzOpen || yardGameOpen || caroPanelOpen || caroIncoming || caroGame || landscapeRequired || !started || overviewOn) ix = iz = 0;
+  if (dialogOpen || menuOpen || catGameOpen || chatOpen || classOpen || qizzOpen || yardGameOpen || caroPanelOpen || caroIncoming || caroGame || landscapeRequired || !started || overviewOn) ix = iz = 0;
   const wantMove = Math.hypot(ix, iz) > 0.08;
   if (player.pose && wantMove) clearPlayerPose();
   if (player.pose === 'sit' || player.pose === 'lie') ix = iz = 0;
@@ -2592,7 +2600,7 @@ function frame(timestamp = performance.now()) {
   if (started) {
     current = nearest();
     if (current) $('promptText').textContent = current.label;
-    $('prompt').hidden = !current || dialogOpen || galleryOpen || yardGameOpen;
+    $('prompt').hidden = !current || dialogOpen || catGameOpen || galleryOpen || yardGameOpen;
     if ((mapTick += dt) > 0.1 && mapOn) { mapTick = 0; drawMap(); }
   }
 
