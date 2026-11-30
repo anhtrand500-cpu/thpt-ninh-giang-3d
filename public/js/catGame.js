@@ -731,19 +731,19 @@ const ACTIVITIES = {
   lesson: {
     title: 'Khoa học xã hội THPT',
     description: 'Tổng hợp Lịch sử, Địa lý, Giáo dục kinh tế và pháp luật; mỗi ngày làm 10 câu ngẫu nhiên từ ngân hàng 10.000 câu.',
-    reward: '⭐ +10 sao · ✨ +20 EXP',
+    reward: '⭐ +30 sao · ✨ +20 EXP',
     questions: createSocialScienceQuestions(),
   },
   flash: {
     title: 'Học flashcard',
     description: 'Ôn 10 thẻ từ ngẫu nhiên mỗi ngày trong ngân hàng 10.000 câu.',
-    reward: '🪙 +30 xu · ✨ +10 EXP',
+    reward: '🪙 +50 xu · ✨ +10 EXP',
     questions: createFlashQuestions(),
   },
   audio: {
     title: 'Nghe và chọn',
     description: 'Nghe 10 câu ngẫu nhiên mỗi ngày trong ngân hàng 10.000 câu.',
-    reward: '🪙 +30 xu · ✨ +10 EXP',
+    reward: '🪙 +50 xu · ✨ +10 EXP',
     questions: createAudioQuestions(),
   },
 };
@@ -1093,10 +1093,10 @@ export function mountCatGame({ button, getProfile, onOpen, onClose }) {
     if (state.daily[kind]) return;
     state.daily[kind] = true;
     if (kind === 'lesson') {
-      state.stars += 10;
+      state.stars += 30;
       addExp(20);
     } else {
-      state.coins += 30;
+      state.coins += 50;
       addExp(10);
     }
     activity.index = activity.questions.length;
