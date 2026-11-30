@@ -14,7 +14,7 @@ import { createEnvironment } from './environment.js';
 import { createFireworks } from './fireworks.js';
 import { createHearts } from './hearts.js';
 import { mountYardGames } from './yardGames.js';
-import { mountCatGame } from './catGame.js?v=20261130g';
+import { mountCatGame, readCatCompanionState } from './catGame.js?v=20261130g';
 import {
   tickSoccer, tickFlagCeremony, openGallery, closeGallery,
 } from './yardPlay.js';
@@ -134,6 +134,117 @@ const player = {
   passengerOf: null,
   passengerId: null,
 };
+
+function createMiuCompanion() {
+  const root = new THREE.Group();
+  const furByCoat = {
+    silver: [0xaeb8c7, 0x788497],
+    blue: [0x7e91a8, 0x53667f],
+    cream: [0xe9c99d, 0xc39264],
+    ginger: [0xe69358, 0xb8653f],
+    tuxedo: [0x55515c, 0x393741],
+    calico: [0xe7d2b7, 0x715b57],
+  };
+  const furMaterials = furByCoat.silver.map(color => new THREE.MeshStandardMaterial({ color, roughness: 0.82 }));
+  const cream = new THREE.MeshStandardMaterial({ color: 0xfff5df, roughness: 0.82 });
+  const ear = new THREE.MeshStandardMaterial({ color: 0xe9a6a4, roughness: 0.82 });
+  const eye = new THREE.MeshStandardMaterial({ color: 0x66847a, roughness: 0.5 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x3e3540, roughness: 0.75 });
+
+  function mesh(geometry, material, x, y, z, sx = 1, sy = 1, sz = 1) {
+    const item = new THREE.Mesh(geometry, material);
+    item.position.set(x, y, z);
+    item.scale.set(sx, sy, sz);
+    item.castShadow = true;
+    item.receiveShadow = true;
+    root.add(item);
+    return item;
+  }
+
+  mesh(new THREE.SphereGeometry(0.34, 16, 12), furMaterials[0], 0, 0.33, 0, 1.18, 0.72, 1);
+  mesh(new THREE.SphereGeometry(0.24, 16, 12), furMaterials[0], 0, 0.58, 0.28, 1, 0.92, 0.92);
+  for (const side of [-1, 1]) {
+    const earCone = mesh(new THREE.ConeGeometry(0.11, 0.22, 12), furMaterials[1], side * 0.16, 0.82, 0.23);
+    earCone.rotation.z = side * -0.12;
+    mesh(new THREE.SphereGeometry(0.025, 8, 6), eye, side * 0.09, 0.61, 0.49);
+    mesh(new THREE.BoxGeometry(0.09, 0.18, 0.09), furMaterials[1], side * 0.18, 0.12, 0.23);
+    mesh(new THREE.BoxGeometry(0.09, 0.18, 0.09), furMaterials[1], side * 0.18, 0.12, -0.22);
+  }
+  mesh(new THREE.SphereGeometry(0.055, 10, 8), ear, 0, 0.53, 0.51);
+  mesh(new THREE.SphereGeometry(0.032, 8, 6), dark, 0, 0.48, 0.535);
+  mesh(new THREE.SphereGeometry(0.12, 12, 8), cream, 0, 0.43, 0.43, 0.85, 0.55, 0.45);
+
+  const tailCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.16, 0.38, -0.28),
+    new THREE.Vector3(-0.32, 0.38, -0.58),
+    new THREE.Vector3(-0.18, 0.62, -0.75),
+  ]);
+  const tail = new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 16, 0.055, 8, false), furMaterials[1]);
+  tail.castShadow = true;
+  tail.name = 'miu-tail';
+  root.add(tail);
+
+  root.userData.furMaterials = furMaterials;
+  root.userData.earMaterial = ear;
+  root.userData.furByCoat = furByCoat;
+  return root;
+}
+
+const miu = {
+  root: createMiuCompanion(),
+  pos: new THREE.Vector3(player.pos.x, 0, player.pos.z - 1),
+  facing: player.facing,
+  tailPhase: 0,
+  stateLevel: 1,
+  name: 'Miu',
+  nameTag: null,
+  lastReadAt: -Infinity,
+};
+miu.root.position.copy(miu.pos);
+scene.add(miu.root);
+miu.nameTag = nameTag([miu.name]);
+scene.add(miu.nameTag);
+
+function updateMiuCompanion(dt, t) {
+  if (t - miu.lastReadAt > 0.5) {
+    miu.lastReadAt = t;
+    const state = readCatCompanionState(profile);
+    miu.stateLevel = state.level;
+    if (state.name !== miu.name) {
+      scene.remove(miu.nameTag);
+      miu.name = state.name;
+      miu.nameTag = nameTag([miu.name]);
+      scene.add(miu.nameTag);
+    }
+    const colors = miu.root.userData.furByCoat[state.coatId] || miu.root.userData.furByCoat.silver;
+    miu.root.userData.furMaterials[0].color.setHex(colors[0]);
+    miu.root.userData.furMaterials[1].color.setHex(colors[1]);
+  }
+
+  const levelScale = 0.38 + Math.min(Math.max(miu.stateLevel - 1, 0), 20) * 0.018;
+  miu.root.scale.setScalar(levelScale);
+
+  const forward = new THREE.Vector3(Math.sin(player.facing), 0, Math.cos(player.facing));
+  const right = new THREE.Vector3(Math.cos(player.facing), 0, -Math.sin(player.facing));
+  const target = player.pos.clone()
+    .addScaledVector(forward, player.onBike ? -1.45 : -0.82)
+    .addScaledVector(right, -0.22);
+  const moving = player.vel.lengthSq() > 0.25;
+  miu.pos.lerp(target, Math.min(1, dt * (moving ? 5.5 : 2.8)));
+  col.resolve(miu.pos, player.feetY, 0.18);
+
+  const ground = col.groundAt(miu.pos.x, miu.pos.z, player.feetY);
+  const desiredY = player.feetY > 0.05 ? player.feetY : ground;
+  miu.pos.y += (desiredY - miu.pos.y) * Math.min(1, dt * 10);
+  miu.facing = angLerp(miu.facing, player.facing, Math.min(1, dt * 7));
+  miu.root.position.set(miu.pos.x, miu.pos.y, miu.pos.z);
+  miu.root.rotation.y = miu.facing;
+  miu.nameTag.position.set(miu.pos.x, miu.pos.y + 0.82 * miu.root.scale.x + 0.12, miu.pos.z);
+  miu.tailPhase += dt * (moving ? 4.5 : 1.8);
+  const tail = miu.root.getObjectByName('miu-tail');
+  if (tail) tail.rotation.y = Math.sin(miu.tailPhase) * (moving ? 0.34 : 0.12);
+}
+
 let pendingBikeDriverId = null;
 let pendingBikeSeatTimer = 0;
 const POSE_LABEL = { sit: 'Ngồi', lie: 'Nằm', dance: 'Nhảy múa' };
@@ -2574,6 +2685,7 @@ function frame(timestamp = performance.now()) {
   lastMobileFrame = timestamp;
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   updatePlayer(dt);
+  updateMiuCompanion(dt, t);
   updateNPCs(dt);
   gateWatch();
   updateCollectibles(t, dt);

@@ -807,6 +807,23 @@ function storageKeyFor(profile) {
   return `${STORAGE_PREFIX}${encodeURIComponent(identity)}`;
 }
 
+export function readCatCompanionState(profile) {
+  const storageKey = storageKeyFor(profile);
+  let saved = null;
+  try {
+    const serialized = localStorage.getItem(storageKey) || localStorage.getItem(LEGACY_STORAGE_KEY);
+    saved = JSON.parse(serialized || 'null');
+  } catch {
+    saved = null;
+  }
+  const exp = boundedNumber(saved?.exp, 0, 0);
+  return {
+    name: typeof saved?.catName === 'string' && saved.catName.trim() ? saved.catName.trim().slice(0, 24) : 'Miu',
+    coatId: COATS.some(coat => coat.id === saved?.coatId) ? saved.coatId : 'silver',
+    level: Math.floor(exp / 100) + 1,
+  };
+}
+
 function loadState(storageKey) {
   const defaults = initialState();
   let serialized = localStorage.getItem(storageKey);
